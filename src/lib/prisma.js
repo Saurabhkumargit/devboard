@@ -38,7 +38,7 @@ async function connectWithRetry(maxRetries = 10) {
       return;
     } catch (err) {
       attempt++;
-      console.log(`DB not ready (attempt ${attempt})`, err.message);
+      console.log(`DB not ready (attempt ${attempt})`, err.message || err.code || err);
 
       const delay = Math.min(2000 * attempt, 10000); // exponential-ish
       await new Promise((res) => setTimeout(res, delay));
